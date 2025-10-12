@@ -3,7 +3,7 @@ import torch
 import numpy as np
 from PIL import Image
 from pathlib import Path
-from model import ImprovedTinyVGGModel
+from model import TinyVGG_SE
 from utils import *
 
 def main():
@@ -18,10 +18,10 @@ def main():
     model_info = torch.load(MODEL_SAVE_PATH, map_location=torch.device('cpu'))
 
     # Instantiate Model
-    model = ImprovedTinyVGGModel(
+    model = TinyVGG_SE(
         input_shape=3,
-        hidden_units=48,
-        output_shape=6).to(device)
+        hidden_units=64,
+        output_shape=5).to(device)
 
     # Define paths
     data_path = Path("demo/test_images/")
@@ -44,7 +44,7 @@ def main():
         model.eval()
 
         # Predict the label for the image
-        class_names = np.array(['AMD', 'Cataract', 'Glaucoma', 'Myopia', 'Non-eye', 'Normal'])
+        class_names = np.array(['AMD', 'Cataract', 'Glaucoma', 'Myopia', 'Normal'])
         predicted_label, image_pred_probs = predict_image(model,
                                                           custom_image_transformed,
                                                           class_names)

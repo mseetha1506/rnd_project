@@ -37,9 +37,11 @@ Results for **Multiple Ocular Eye Disease Classification**.
 | ---------- | ---------- | --------- | ------------------ | ----------------- |
 | 81         | 0.2602     | 0.1780    | 90.37              | 92.87             |
 
-**Training Curves:**
+**Training Curves:******
 ![Loss curve](assets/loss.png)
 ![Accuracy curve](assets/acc.png)
+![Confusion Matrix](assets/cm.png)
+![ROC Curve](assets/roc.png)
 
 
 ### **Pretrained Models**

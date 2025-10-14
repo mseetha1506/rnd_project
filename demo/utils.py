@@ -1,12 +1,13 @@
 import requests
 import os 
-from pathlib import Path
 import torch
-import torchvision 
 import torchvision.transforms as transforms
 
-# Setting device agnostic code
-device = 'cuda' if torch.cuda.is_available() else 'cpu'
+from pathlib import Path
+from PIL import Image
+
+
+device = 'cpu'
 
 def download_image(url_or_path, destination_path):
     """
@@ -30,18 +31,23 @@ def load_and_preprocess_image(image_path):
     """
     Load and preprocess the image from the specified path.
     """
-    custom_image_uint8 = torchvision.io.read_image(str(image_path))
-    custom_image = custom_image_uint8.type(torch.float32)
+    # Load image using PIL
+    custom_image = Image.open(image_path).convert("RGB")  # Ensure 3 channels
 
-    # Divide the image pixel values by 255 to get them between [0, 1]
-    custom_image = custom_image / 255.
+    # Define transformations
     custom_image_transform = transforms.Compose([
-        transforms.Resize((224, 224), antialias=True) # set antialias = True to remove warning
+        transforms.Resize((224, 224), antialias=True),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.4225, 0.2677, 0.1459],
+            std=[0.2812, 0.1885, 0.1098]
+        )
     ])
 
     # Apply transformations
     custom_image_transformed = custom_image_transform(custom_image)
     return custom_image_transformed
+
 
 def predict_image(model, image_tensor, class_names):
     """
@@ -54,6 +60,8 @@ def predict_image(model, image_tensor, class_names):
         # Make a prediction on image with an extra dimension
         image_pred = model(image_tensor_with_batch_size.to(device))
     image_pred_probs = torch.softmax(image_pred, dim=1)
+
     # Convert prediction probabilities -> prediction labels
     image_pred_label = torch.argmax(image_pred_probs, dim=1)
+
     return class_names[image_pred_label.numpy()], image_pred_probs

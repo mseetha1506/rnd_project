@@ -41,7 +41,6 @@ Results for **Multiple Ocular Eye Disease Classification**.
 ![Loss curve](assets/loss.png)
 ![Accuracy curve](assets/acc.png)
 
----
 
 ### **Pretrained Models**
 
@@ -53,18 +52,5 @@ model.load_state_dict(torch.load("models/MultipleEyeDiseaseDetectModel.pth"))
 ```
 
 ---
-
-### **Repository Structure**
-
-```
-TinyOcuNet/
-│
-├── demo/                     # Streamlit demo application
-├── models/                   # Pre-trained model weights
-├── notebooks/                # Training notebooks
-├── requirements.txt          # Dependencies
-├── Multiple_Eye_Disease_Detection.ipynb
-└── main.py
-```
 
 <img src="https://user-images.githubusercontent.com/74038190/213844263-a8897a51-32f4-4b3b-b5c2-e1528b89f6f3.png" width="25px" /> *If you find this project useful, consider starring the repository to support further development.*

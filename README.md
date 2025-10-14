@@ -35,13 +35,18 @@ Results for **Multiple Ocular Eye Disease Classification**.
 
 | Best Epoch | Train Loss | Test Loss | Train Acc | Test Acc |
 | ---------- | ---------- | --------- | ------------------ | ----------------- |
-| 81         | 0.2602     | 0.1780    | 90.37              | 92.87             |
+| 91        | 0.1931    | 0.1432    |92.63              | 95.21             |
 
-**Training Curves:******
-![Loss curve](assets/loss.png)
-![Accuracy curve](assets/acc.png)
-![Confusion Matrix](assets/cm.png)
-![ROC Curve](assets/roc.png)
+**Training Curves:**
+|         **Loss Curve**         |         **Accuracy Curve**        |
+| :----------------------------: | :-------------------------------: |
+| ![Loss curve](assets/loss.png) | ![Accuracy curve](assets/acc.png) |
+
+|        **Confusion Matrix**        |         **ROC Curve**        |
+| :--------------------------------: | :--------------------------: |
+| ![Confusion Matrix](assets/cm.png) | ![ROC Curve](assets/roc.png) |
+
+
 
 
 ### **Pretrained Models**
